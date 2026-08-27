@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【楽天市場対応】熟成 旬キムチ LPテンプレート</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- GSAP (スクロール演出用) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- ★洗練された全面アニメーション背景：アンビエントな微光のゆらぎ -->
+  <div class="ambient-bg"></div>
+
+  <div class="main-container">
+
+    <!-- ヒーローセクション（余白を贅沢に使ったファーストビュー） -->
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="brand-sub js-split">TRADITIONAL AGED FERMENTATION</p>
+        <h1 class="hero-title js-split">
+          時間を醸し、<br>
+          旨味を澄ます。
+        </h1>
+        <p class="hero-desc js-fade">
+          余計なものは足さない。国産厳選素材と職人の技が紡ぐ、<br>
+          澄んだコクと豊かな香りの本格熟成キムチ。
+        </p>
+        
+        <div class="scroll-indicator">
+          <span>SCROLL</span>
+          <div class="line"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 概念・こだわりセクション -->
+    <section class="concept section-padding">
+      <div class="concept-container">
+        <span class="section-num js-fade">01 / CONCEPT</span>
+        <h2 class="concept-title js-fade">素材の命を、ありのままに。</h2>
+        <p class="concept-text js-fade">
+          機械による大量生産では表現できない、白菜本来の甘みと歯ごたえ。<br>
+          一枚一枚、丁寧に手作業で仕込まれた秘伝の薬念（ヤンニョム）が、<br>
+          時間の経過とともに深く、まろやかな味わいへと変化していきます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 3つの特徴（カード枠を廃止し、ミニマルなリスト形式へ） -->
+    <!-- 3つの特徴セクション -->
+    <section class="features section-padding">
+      <div class="features-header">
+        <span class="section-num js-fade">02 / CRAFTMANSHIP</span>
+        <h2 class="section-title js-fade">3つのこだわり</h2>
+      </div>
+
+      <div class="feature-list">
+        <!-- 01 -->
+        <div class="feature-item js-slide-up">
+          <div class="item-num">01</div>
+          <div class="item-content">
+            <h3>手塗り仕込み</h3>
+            <p>職人が白菜の葉一枚ずつに薬念を丹念に塗り込み、余分な水分を出さずに旨味を極限まで閉じ込めます。</p>
+          </div>
+        </div>
+
+        <!-- 02（修正：div.item-contentを追加） -->
+        <div class="feature-item js-slide-up">
+          <div class="item-num">02</div>
+          <div class="item-content">
+            <h3>完全無添加</h3>
+            <p>合成保存料・着色料・化学調味料は一切不使用。国産白菜と厳選された天然素材のみで作られています。</p>
+          </div>
+        </div>
+
+        <!-- 03（修正：div.item-contentを追加） -->
+        <div class="feature-item js-slide-up">
+          <div class="item-num">03</div>
+          <div class="item-content">
+            <h3>低温二段階発酵</h3>
+            <p>厳密な温度管理下でじっくり熟成。届いたその日から、日に日に増す乳酸発酵の豊かなコクを楽しめます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 商品購入・スペックセクション -->
+    <section class="product-info section-padding">
+      <span class="section-num js-fade">03 / PRODUCT</span>
+      <h2 class="section-title js-fade">製品仕様</h2>
+
+      <div class="product-card js-fade">
+        <div class="product-meta">
+          <span class="product-tag">楽天市場限定パッケージ</span>
+          <h3 class="product-name">【極】手塗り無添加熟成キムチ 1kg</h3>
+          <p class="product-price">¥3,980 <span class="tax">（税込・送料無料）</span></p>
+        </div>
+
+        <table class="spec-table">
+          <tr>
+            <th>内容量</th>
+            <td>1,000g（500g × 2袋）</td>
+          </tr>
+          <tr>
+            <th>原材料</th>
+            <td>白菜（国産）、唐辛子、アミの塩辛、いわしエキス、にんにく、生姜、りんご、昆布だし、もち米</td>
+          </tr>
+          <tr>
+            <th>賞味期限</th>
+            <td>製造日より冷蔵保存で30日</td>
+          </tr>
+        </table>
+
+        <div class="cta-wrapper">
+          <a href="#" class="btn-primary">
+            <span>購入手続きへ進む</span>
+            <svg width="20" height="10" viewBox="0 0 20 10"><path d="M15 1l4 4m0 0l-4 4m4-4H0" stroke="currentColor" fill="none"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ミニマルなFAQ -->
+    <section class="faq section-padding">
+      <span class="section-num js-fade">04 / FAQ</span>
+      <h2 class="section-title js-fade">よくあるご質問</h2>
+
+      <div class="faq-accordion">
+        <div class="faq-row">
+          <button class="faq-head">
+            <span>味覚の変化について</span>
+            <span class="icon"></span>
+          </button>
+          <div class="faq-body">
+            <p>お届け直後は白菜の甘みとシャキシャキ感が楽しめます。10日前後経過すると乳酸発酵が進み、心地よい酸味と深みのあるコクへと変化いたします。</p>
+          </div>
+        </div>
+
+        <div class="faq-row">
+          <button class="faq-head">
+            <span>辛さの程度について</span>
+            <span class="icon"></span>
+          </button>
+          <div class="faq-body">
+            <p>唐辛子の鋭い刺激を抑え、果実と海鮮エキスの出汁を効かせているため、辛さの中に深い甘みが広がる上品な味わいに仕上がっております。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
