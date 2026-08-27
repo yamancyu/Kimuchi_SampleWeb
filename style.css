@@ -1,0 +1,314 @@
+/* IZANAMIのようなミニマルでラグジュアリーな世界観 */
+:root {
+  --bg-color: #0b0c0e;       /* 深みと透明感のあるダークグレー */
+  --card-bg: #121418;       /* わずかに明度を上げた質感 */
+  --text-primary: #f2f2f2;   /* 眩しくない落ち着いたホワイト */
+  --text-secondary: #8a8f99; /* 洗練されたグレー */
+  --accent-red: #9e2a2b;      /* 派手すぎない深紅 */
+  --border-light: rgba(255, 255, 255, 0.08);
+  --font-serif: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-sans: "Helvetica Neue", Arial, "Hiragino Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  line-height: 2;
+  letter-spacing: 0.08em;
+  overflow-x: hidden;
+}
+
+/* ★動く全面背景：静かに空間が息づくような光のグラデーション */
+.ambient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 30%, #1a0e10 0%, #0b0c0e 70%);
+  background-size: 150% 150%;
+  animation: ambientMove 18s ease-in-out infinite alternate;
+  background-image: url("images/publicdomainq-0014588bqb.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+@keyframes ambientMove {
+  0% { background-position: 20% 20%; filter: blur(0px); }
+  50% { background-position: 80% 80%; filter: blur(2px); }
+  100% { background-position: 20% 80%; filter: blur(0px); }
+}
+
+.main-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-padding {
+  padding: 120px 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.section-num {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 40px;
+}
+
+/* ヒーローセクション */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+}
+
+.brand-sub {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: white; /*元→var(--text-secondary)*/
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+
+.hero-desc {
+  font-size: 14px;
+  color: white; /*元→var(--text-secondary)*/
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: white; /*元→var(--text-secondary)*/
+}
+
+.scroll-indicator .line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, white/*元→var(--text-secondary)*/, transparent);
+  animation: scrollLine 2s infinite;
+}
+
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* 特徴リスト（ミニマルデザイン） */
+/* 特徴リスト（レイアウト修正版） */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.feature-item {
+  display: grid;
+  grid-template-columns: 48px 1fr; /* 番号エリアをコンパクトにし、テキスト領域を拡張 */
+  gap: 24px;
+  align-items: start; /* 上揃えにして見易さを維持 */
+}
+
+.item-num {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--accent-red);
+  line-height: 1.6;
+}
+
+.item-content {
+  width: 100%; /* 横幅いっぱいに使う */
+}
+
+.item-content h3 {
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+
+.item-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  max-width: 680px; /* 横にゆったり伸ばしつつ、長すぎて読みづらくならない幅に設定 */
+  word-break: auto-phrase;/* 単語の途中で不自然に改行されるのを防止（最新ブラウザ対応） */
+}
+
+/* スマホ表示時の最適化 */
+@media (max-width: 768px) {
+  .feature-item {
+    grid-template-columns: 1fr; /* スマホでは縦並びにして横幅をフル活用 */
+    gap: 8px;
+  }
+}
+
+/* 製品カード */
+.product-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-light);
+  padding: 48px;
+}
+
+.product-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--accent-red);
+  letter-spacing: 0.15em;
+}
+
+.product-name {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 8px 0 16px;
+}
+
+.product-price {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  margin-bottom: 32px;
+}
+
+.product-price .tax {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+}
+
+.spec-table th, .spec-table td {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
+  text-align: left;
+}
+
+.spec-table th {
+  color: var(--text-secondary);
+  width: 25%;
+  font-weight: normal;
+}
+
+/* ボタン（スタイリッシュなホバーエフェクト） */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 20px 32px;
+  background: var(--text-primary);
+  color: var(--bg-color);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* アコーディオンFAQ */
+.faq-row {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.faq-head {
+  width: 100%;
+  padding: 24px 0;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-head .icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+}
+
+.faq-head .icon::before, .faq-head .icon::after {
+  content: '';
+  position: absolute;
+  background: var(--text-primary);
+  transition: transform 0.3s ease;
+}
+
+.faq-head .icon::before { top: 5px; left: 0; width: 12px; height: 1px; }
+.faq-head .icon::after { top: 0; left: 5px; width: 1px; height: 12px; }
+
+.faq-row.active .icon::after { transform: rotate(90deg); }
+
+.faq-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-body p {
+  padding-bottom: 24px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* スマホ表示最適化 */
+@media (max-width: 768px) {
+  .hero-title { font-size: 32px; }
+  .product-card { padding: 24px; }
+  .feature-item { grid-template-columns: 1fr; gap: 8px; }
+}
