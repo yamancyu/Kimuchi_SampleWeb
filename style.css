@@ -3,7 +3,7 @@
   --bg-color: #0b0c0e;       /* 深みと透明感のあるダークグレー */
   --card-bg: #121418;       /* わずかに明度を上げた質感 */
   --text-primary: #f2f2f2;   /* 眩しくない落ち着いたホワイト */
-  --text-secondary: #8a8f99; /* 洗練されたグレー */
+  --text-secondary: #f2f2f2; /* 洗練されたグレー */
   --accent-red: #9e2a2b;      /* 派手すぎない深紅 */
   --border-light: rgba(255, 255, 255, 0.08);
   --font-serif: "Yu Mincho", "Hiragino Mincho ProN", serif;
